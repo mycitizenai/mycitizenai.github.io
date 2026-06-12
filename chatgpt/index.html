@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>ChatGPT Guide for Capacity Overload | CitizenAI</title>
+<meta name="description" content="A practical click-through guide from Capacity Overload and CitizenAI showing how nonprofit, behavioral health, recovery, and social services teams can use ChatGPT to rehearse hard conversations, prepare meetings, draft clearer follow-up, analyze documents, and work more safely.">
+<link rel="canonical" href="https://mycitizenai.github.io/chatgpt/">
+<!-- Open Graph (LinkedIn, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CitizenAI">
+<meta property="og:url" content="https://mycitizenai.github.io/chatgpt/">
+<meta property="og:title" content="ChatGPT: Rehearse the hard conversation before you have it">
+<meta property="og:description" content="A practical Capacity Overload guide to using ChatGPT for role-play, coaching, meeting prep, document work, voice practice, and safer AI workflows.">
+<meta property="og:image" content="https://mycitizenai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CitizenAI Capacity Overload guide library">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT: Rehearse the hard conversation before you have it">
+<meta name="twitter:description" content="A practical Capacity Overload guide to using ChatGPT for role-play, coaching, meeting prep, document work, voice practice, and safer AI workflows.">
+<meta name="twitter:image" content="https://mycitizenai.github.io/og-image.png">
+<meta name="theme-color" content="#071A33">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"ChatGPT: rehearse the hard conversation before you have it","about":"Using ChatGPT to role-play difficult conversations, organize project context, analyze documents, prepare meetings, and create safer AI workflows for social services teams","author":{"@type":"Organization","name":"CitizenAI","url":"https://www.mycitizen.ai/"},"publisher":{"@type":"Organization","name":"CitizenAI","url":"https://www.mycitizen.ai/"},"datePublished":"2026-06-08","dateModified":"2026-06-08","inLanguage":"en"}
+</script>
+<style>
+  :root {
+    --navy:#071a33;
+    --navy-2:#0c2b52;
+    --navy-3:#123c72;
+    --blue:#1f6feb;
+    --blue-2:#00a7d8;
+    --cyan:#dff7ff;
+    --mint:#e8fbf6;
+    --lime:#b7dc45;
+    --gold:#ffc857;
+    --rose:#fff0ed;
+    --paper:#ffffff;
+    --soft:#f6f9fd;
+    --soft-2:#eef6ff;
+    --ink:#132234;
+    --muted:#607285;
+    --line:#dbe6f1;
+    --danger:#8b2b23;
+    --danger-bg:#fff3ef;
+    --shadow:0 22px 70px rgba(7,26,51,.16);
+    --shadow-sm:0 10px 28px rgba(7,26,51,.10);
+    --radius-xl:30px;
+    --radius-lg:22px;
+    --radius-md:15px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 7%, rgba(31,111,235,.16), transparent 29rem),
+      radial-gradient(circle at 92% 11%, rgba(0,167,216,.15), transparent 25rem),
+      radial-gradient(circle at 72% 76%, rgba(183,220,69,.12), transparent 26rem),
+      linear-gradient(180deg,#fbfdff 0%,#ffffff 44%,#f7fbff 100%);
+    font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--blue);text-decoration-thickness:.08em;text-underline-offset:.18em}
+  a:hover{color:#154fb0}
+  img{display:block;max-width:100%}
+  .skip{position:absolute;left:-999px;top:12px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:999px;z-index:99}
+  .skip:focus{left:12px}
+  .shell{width:min(var(--max), calc(100% - 36px));margin-inline:auto}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(165%) blur(16px);border-bottom:1px solid rgba(219,230,241,.78)}
+  .topbar-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+  .brand-logo{width:154px;height:auto;object-fit:contain}
+  .brand-copy{display:flex;flex-direction:column;gap:1px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .brand-title{font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+  .nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(7,26,51,.05)}
+  .pill.primary{background:linear-gradient(135deg,var(--navy),var(--navy-3));color:#fff;border-color:transparent}
+  .pill:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(7,26,51,.10)}
+  .hero{padding:76px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.75fr);gap:32px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(31,111,235,.22);background:rgba(255,255,255,.74);border-radius:999px;color:var(--navy);font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(40px,6vw,74px);line-height:.97;margin:18px 0 18px;letter-spacing:-.058em;color:var(--navy)}
+  .lead{font-size:clamp(19px,2vw,23px);line-height:1.46;color:#3c4e61;margin:0 0 24px;max-width:800px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .button{appearance:none;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:13px 18px;font-size:15px;font-weight:900;text-decoration:none;display:inline-flex;gap:9px;align-items:center;cursor:pointer;box-shadow:0 12px 32px rgba(7,26,51,.18)}
+  .button.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 12px 28px rgba(7,26,51,.08)}
+  .button.small{font-size:13px;padding:9px 12px;box-shadow:none}
+  .button:hover{transform:translateY(-1px)}
+  .hero-card{position:relative;background:rgba(255,255,255,.82);border:1px solid rgba(219,230,241,.86);border-radius:var(--radius-xl);box-shadow:var(--shadow);padding:24px;overflow:hidden}
+  .hero-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%, rgba(31,111,235,.16), transparent 16rem),radial-gradient(circle at 94% 18%, rgba(0,167,216,.14), transparent 16rem);pointer-events:none}
+  .card-inner{position:relative}
+  .prompt-window{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .window-top{display:flex;align-items:center;gap:8px;background:#f3f7fb;border-bottom:1px solid var(--line);padding:12px 14px}
+  .dot{width:10px;height:10px;border-radius:999px;background:#c8d5e4}
+  .window-body{padding:18px}
+  .chat-row{display:flex;gap:11px;margin:0 0 14px}
+  .bubble{padding:12px 14px;border-radius:16px;line-height:1.45;font-size:14px}
+  .bubble.user{background:var(--navy);color:#fff;margin-left:auto;max-width:82%}
+  .bubble.ai{background:#eef6ff;color:#24384d;max-width:88%}
+  .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stat{border:1px solid var(--line);border-radius:17px;background:#fff;padding:13px}
+  .stat strong{display:block;font-size:21px;color:var(--navy);line-height:1}
+  .stat span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .roadmap-wrap{padding:22px 0 8px}
+  .roadmap{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:var(--shadow-sm)}
+  .step-tab{border:1px solid transparent;background:transparent;border-radius:16px;padding:12px 10px;text-align:left;cursor:pointer;color:var(--muted);font-weight:900}
+  .step-tab span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .step-tab strong{display:block;font-size:14px;color:var(--ink);line-height:1.18;margin-top:3px}
+  .step-tab.active{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(7,26,51,.16)}
+  .step-tab.active strong{color:#fff}
+  .section{padding:46px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:20px}
+  .section-head h2{font-size:clamp(28px,4vw,44px);line-height:1.04;letter-spacing:-.04em;color:var(--navy);margin:0}
+  .section-head p{margin:0;color:var(--muted);max-width:620px}
+  .panel{display:none;animation:fade .22s ease-out}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:.42;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
+  .card h3{font-size:21px;line-height:1.18;margin:0 0 9px;color:var(--navy);letter-spacing:-.02em}
+  .card p{margin:0 0 12px;color:#394b5e}
+  .card ul,.card ol{margin:0;padding-left:20px;color:#394b5e}
+  .card li{margin:0 0 7px}
+  .span-4{grid-column:span 4}
+  .span-5{grid-column:span 5}
+  .span-6{grid-column:span 6}
+  .span-7{grid-column:span 7}
+  .span-8{grid-column:span 8}
+  .span-12{grid-column:span 12}
+  .callout{border-left:5px solid var(--blue);background:linear-gradient(135deg,#ffffff,#f2f8ff)}
+  .warning{border-color:#f1c7b7;background:var(--danger-bg)}
+  .warning h3{color:var(--danger)}
+  .mini-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .scenario{border:1px solid var(--line);border-radius:20px;background:#fff;padding:18px;cursor:pointer;text-align:left;transition:.18s ease;min-height:160px}
+  .scenario:hover,.scenario.active{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:rgba(31,111,235,.34)}
+  .scenario .icon{font-size:26px;margin-bottom:8px}
+  .scenario strong{display:block;color:var(--navy);font-size:17px;line-height:1.2;margin-bottom:6px}
+  .scenario span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+  .prompt-card{position:relative;background:#0b1f3b;color:#eaf4ff;border-radius:22px;padding:20px;border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow-sm)}
+  .prompt-card h3{margin:0 0 10px;color:#fff;font-size:18px}
+  .prompt-card pre{white-space:pre-wrap;margin:0;color:#ddecff;font:14px/1.52 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .copy{position:absolute;right:14px;top:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 10px;font-weight:900;cursor:pointer}
+  .copy.copied{background:rgba(183,220,69,.22);border-color:rgba(183,220,69,.45)}
+  .tool-row{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+  .checklist{counter-reset:item}
+  .check{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;margin:0 0 16px}
+  .check:before{counter-increment:item;content:counter(item);display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:900}
+  .check strong{display:block;color:var(--navy);margin-bottom:3px}
+  .check span{display:block;color:#405267}
+  .source-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .source{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px;text-decoration:none;color:var(--ink)}
+  .source:hover{border-color:rgba(31,111,235,.35);box-shadow:var(--shadow-sm)}
+  .source strong{display:block;color:var(--navy);margin-bottom:5px}
+  .source span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+  .quote{font-size:22px;line-height:1.35;color:var(--navy);font-weight:800;letter-spacing:-.02em;margin:0}
+  .quote cite{display:block;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0;margin-top:12px;font-style:normal}
+  .footer{margin-top:42px;background:var(--navy);color:#cfe0f2;padding:44px 0}
+  .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  .footer a{color:#fff}
+  .footer-logo{width:160px;background:#fff;border-radius:16px;padding:8px;margin-bottom:14px}
+  .compliance{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;font-size:14px;line-height:1.55}
+  .stamp{font-size:13px;color:#a9bfd8;margin-top:12px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--navy);color:#fff;border-radius:999px;padding:11px 16px;box-shadow:var(--shadow);z-index:80;transition:.2s ease;font-weight:800}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:980px){
+    .hero-grid,.tool-row,.footer-grid{grid-template-columns:1fr}
+    .roadmap{grid-template-columns:repeat(4,1fr)}
+    .span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+    .scenario-grid,.source-list{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .shell{width:min(100% - 28px, var(--max))}
+    .topbar-inner{align-items:flex-start;flex-direction:column;padding:13px 0}
+    .nav-actions{justify-content:flex-start}
+    .brand-logo{width:132px}
+    .hero{padding:46px 0 24px}
+    .roadmap{grid-template-columns:1fr 1fr}
+    .stat-strip{grid-template-columns:1fr}
+    .section{padding:34px 0}
+    .card{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="/" aria-label="Capacity Overload home">
+      <img class="brand-logo" src="/citizenai-logo.png" alt="CitizenAI">
+      <span class="brand-copy"><span class="eyebrow">Capacity Overload</span><span class="brand-title">Tool Guides</span></span>
+    </a>
+    <nav class="nav-actions" aria-label="Primary">
+      <a class="pill primary" href="https://demo.citizen-solutions.ai/chat">Try the demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <span class="kicker">ChatGPT playbook for people work</span>
+        <h1>Rehearse the hard conversation before you have it.</h1>
+        <p class="lead">Use <a href="https://chatgpt.com/">ChatGPT</a> as a private practice room: role-play the person across the table, pressure-test your opening line, calm down defensive wording, and leave with language you can actually say out loud.</p>
+        <div class="hero-ctas">
+          <button class="button" data-goto="practice">Start the guided workflow</button>
+          <button class="button secondary" data-goto="prompts">Copy the prompt library</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Example role-play">
+        <div class="card-inner">
+          <div class="prompt-window">
+            <div class="window-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="eyebrow" style="margin-left:6px">Practice room</span></div>
+            <div class="window-body">
+              <div class="chat-row"><div class="bubble user">I need to talk to my supervisor about a caseload that is no longer sustainable.</div></div>
+              <div class="chat-row"><div class="bubble ai">Start with the outcome. Ask for a concrete change. I will play the supervisor, skeptical but fair. Say your first sentence.</div></div>
+              <div class="chat-row"><div class="bubble user">I am worried I am going to sound like I cannot handle the job.</div></div>
+              <div class="chat-row"><div class="bubble ai">Then we will practice saying it as a capacity and quality issue, not a personal failure.</div></div>
+            </div>
+          </div>
+          <div class="stat-strip" aria-label="What this guide covers">
+            <div class="stat"><strong>8</strong><span>guided pages</span></div>
+            <div class="stat"><strong>16</strong><span>copyable prompts</span></div>
+            <div class="stat"><strong>0</strong><span>client PHI</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="roadmap-wrap" aria-label="Guide navigation">
+    <div class="shell">
+      <div class="roadmap" role="tablist" aria-label="ChatGPT guide sections">
+        <button class="step-tab active" role="tab" aria-selected="true" data-panel="practice"><span>01</span><strong>Practice</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="setup"><span>02</span><strong>Set up</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="modes"><span>03</span><strong>Modes</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="prompts"><span>04</span><strong>Prompts</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="team"><span>05</span><strong>Team use</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="safety"><span>06</span><strong>Safety</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="episode"><span>07</span><strong>Episode</strong></button>
+        <button class="step-tab" role="tab" aria-selected="false" data-panel="sources"><span>08</span><strong>Sources</strong></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <article id="practice" class="panel active" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">The use case</span>
+            <h2>A rehearsal room for conversations that matter.</h2>
+          </div>
+          <p>Use it when the stakes are high enough that winging it is a bad plan, but not so high that you should be improvising with real people as the test audience.</p>
+        </div>
+        <div class="grid">
+          <div class="card span-7 callout">
+            <h3>What this is good for</h3>
+            <p>If you run hot, freeze up, over-explain, avoid conflict, or say the right thing three hours too late, ChatGPT can give you repetitions before the conversation happens.</p>
+            <ul>
+              <li>Setting a boundary with a client, coworker, partner, or board member.</li>
+              <li>Asking a supervisor for a caseload adjustment, raise, promotion, or clearer expectations.</li>
+              <li>Preparing for a tense nonprofit partnership conversation.</li>
+              <li>Practicing an apology, repair conversation, or accountability conversation.</li>
+              <li>Rehearsing how to stay calm when someone interrupts, minimizes, or gets defensive.</li>
+            </ul>
+          </div>
+          <div class="card span-5 warning">
+            <h3>What this is not</h3>
+            <p>This is not therapy, legal advice, HR advice, supervision, clinical care, or a substitute for mandated reporting, workplace policy, or professional judgment.</p>
+            <p>Use fake names and scenario summaries. Do not paste client records, protected health information, confidential personnel information, or identifiable case details into consumer tools.</p>
+          </div>
+          <div class="card span-12">
+            <span class="mini-label">Choose your scenario</span>
+            <div class="scenario-grid" id="scenarioGrid">
+              <button class="scenario active" data-scenario="supervisor"><span class="icon">▣</span><strong>Supervisor conversation</strong><span>Caseload, schedule, expectations, raise, role clarity.</span></button>
+              <button class="scenario" data-scenario="client"><span class="icon">◈</span><strong>Client boundary</strong><span>Kind, firm, nonclinical language for tough moments.</span></button>
+              <button class="scenario" data-scenario="partner"><span class="icon">◇</span><strong>Partner or funder</strong><span>Clarify misalignment without turning it into a fight.</span></button>
+            </div>
+          </div>
+          <div class="prompt-card span-12" id="scenarioPrompt">
+            <button class="copy" data-copy-target="scenarioPromptText">Copy</button>
+            <h3>Starter prompt</h3>
+            <pre id="scenarioPromptText">I need to rehearse a conversation with my supervisor about my caseload. Play the supervisor. Be skeptical but fair, interrupt me occasionally, and push back on vague claims. My goal is to ask for a concrete adjustment without sounding defensive. Start by asking me for my opening sentence, then stay in character until I say "pause for coaching."</pre>
+          </div>
+        </div>
+      </article>
+
+      <article id="setup" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">How to do it</span>
+            <h2>Build the conversation like a project, not a one-off chat.</h2>
+          </div>
+          <p>A little structure makes the role-play feel less random and a lot more useful.</p>
+        </div>
+        <div class="tool-row">
+          <div class="card">
+            <h3>The 10-minute setup</h3>
+            <div class="checklist">
+              <div class="check"><div><strong>Name the situation.</strong><span>Keep it specific: "Talk with my supervisor about unsustainable intake volume" is better than "work conflict."</span></div></div>
+              <div class="check"><div><strong>Define the other person.</strong><span>Give a short behavioral sketch: direct, conflict-avoidant, defensive, kind but rushed, data-driven, likely to interrupt.</span></div></div>
+              <div class="check"><div><strong>Define your outcome.</strong><span>Ask for a decision, next step, boundary, meeting, commitment, or revised expectation.</span></div></div>
+              <div class="check"><div><strong>Set the difficulty level.</strong><span>Start at 4 out of 10, then move to 7 out of 10 once your opening line stops falling apart.</span></div></div>
+              <div class="check"><div><strong>Switch roles after round one.</strong><span>Ask ChatGPT to show you what the other person may have heard, not just what you meant.</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Use a ChatGPT Project when the issue will come back</h3>
+            <p>Projects keep chats, files, and instructions together. Use one for recurring work like board prep, partnership outreach, staff enablement, or a difficult conversation that needs multiple practice rounds.</p>
+            <p>Inside the project, add instructions such as:</p>
+            <ul>
+              <li>Keep feedback candid and practical.</li>
+              <li>Flag when I sound defensive, vague, or too apologetic.</li>
+              <li>Give me language that sounds like a real person, not a memo.</li>
+              <li>Ask before making assumptions about HR, clinical, legal, or policy issues.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="modes" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">What else ChatGPT can do</span>
+            <h2>Use the right mode for the job.</h2>
+          </div>
+          <p>Hard conversation rehearsal is the doorway. The larger workflow is preparation, practice, documentation, follow-up, and improvement.</p>
+        </div>
+        <div class="grid">
+          <div class="card span-4"><h3>Role-play</h3><p>Practice the live exchange. Ask ChatGPT to stay in character until you say "pause for coaching."</p></div>
+          <div class="card span-4"><h3>Voice practice</h3><p>Use voice when you need to practice speaking, not just writing. This helps you hear whether the words feel usable.</p></div>
+          <div class="card span-4"><h3>File review</h3><p>Upload a job description, agenda, policy excerpt, meeting notes, or public document and ask ChatGPT to help you prepare.</p></div>
+          <div class="card span-4"><h3>Canvas</h3><p>Use Canvas for drafts that need revision, such as a follow-up email, meeting summary, talking points, or a one-page plan.</p></div>
+          <div class="card span-4"><h3>Data analysis</h3><p>Use data analysis for spreadsheets, surveys, intake trends, or program metrics when you need tables, charts, or calculations.</p></div>
+          <div class="card span-4"><h3>Deep research</h3><p>Use deep research when you need a cited report across multiple sources, such as preparing for a partner, funder, market, or policy conversation.</p></div>
+          <div class="card span-4"><h3>Record mode</h3><p>On supported workspaces and the macOS app, record mode can transcribe and summarize meetings or voice notes. Get consent before recording.</p></div>
+          <div class="card span-4"><h3>Apps and connected data</h3><p>When available, apps can let ChatGPT reference information from connected services, depending on plan, workspace, and app settings.</p></div>
+          <div class="card span-4"><h3>Memory and instructions</h3><p>Use custom instructions for stable preferences. Use memory carefully, especially around sensitive work or personal information.</p></div>
+        </div>
+      </article>
+
+      <article id="prompts" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">Prompt library</span>
+            <h2>Copy, paste, adapt, practice.</h2>
+          </div>
+          <p>These are written for real use by nonprofit, behavioral health, recovery, and social services teams. Replace identifiable details with general descriptions.</p>
+        </div>
+        <div class="grid">
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p1">Copy</button><h3>Hard conversation rehearsal</h3><pre id="p1">I need to rehearse a difficult conversation. Ask me one question at a time until you understand the situation, the person I am speaking with, what I need, what I am afraid will happen, and what outcome would count as a win. Then role-play the other person. Stay in character until I say "pause for coaching."</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p2">Copy</button><h3>Defensiveness detector</h3><pre id="p2">Read my draft opening below. Flag anything that sounds defensive, blaming, vague, overly apologetic, or hard to respond to. Then give me three alternatives: warmer, firmer, and shortest possible. Keep the language conversational.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p3">Copy</button><h3>Supervisor caseload conversation</h3><pre id="p3">Play my supervisor in a conversation about caseload and capacity. You are busy, not unkind, but you are skeptical. Push me to be specific about the problem, the risk, and the concrete change I am asking for. After three exchanges, pause and coach me.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p4">Copy</button><h3>Client boundary language</h3><pre id="p4">Help me practice setting a respectful boundary in a human services context. Do not include any client-identifying details. Keep the language trauma-informed, plain-spoken, and firm. Give me words I can say out loud without sounding clinical or cold.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p5">Copy</button><h3>After-action review</h3><pre id="p5">I just had the conversation. Help me debrief. Ask what happened, what I said, what they said, what changed, and what follow-up is needed. Then create: 1) a private reflection, 2) a factual follow-up email, and 3) a next-step checklist.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p6">Copy</button><h3>Meeting prep from files</h3><pre id="p6">I am uploading background material for a meeting. Summarize what matters, identify likely priorities of the other party, list questions I should ask, and create a one-page briefing. Do not invent facts. Separate facts from assumptions.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p7">Copy</button><h3>Board or funder answer practice</h3><pre id="p7">Act like a skeptical board member or funder. Ask me hard but fair questions about this proposal. After each answer, grade me on clarity, credibility, specificity, and warmth. Then help me improve the answer without making it sound scripted.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p8">Copy</button><h3>Follow-up email from a messy conversation</h3><pre id="p8">Turn these rough notes into a follow-up email. Keep it concise, factual, and warm. Include what we agreed to, what remains unresolved, who owns each next step, and when we should reconnect. Do not add commitments that are not in the notes.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p9">Copy</button><h3>Team training scenario</h3><pre id="p9">Create a training scenario for staff to practice a difficult conversation. Make it realistic for nonprofit social services work. Include the setup, the role of the staff person, the role of the other person, three likely curveballs, and a debrief rubric.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p10">Copy</button><h3>Plain-language rewrite</h3><pre id="p10">Rewrite this message so it sounds like a capable, kind human being wrote it. Keep it direct. Remove jargon, soften anything that sounds accusatory, and keep the ask clear. Give me a version that is text-message length and a version that works as email.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p11">Copy</button><h3>Policy-safe version</h3><pre id="p11">Help me make this communication safer. Flag statements that create legal, clinical, HR, privacy, or compliance risk. Do not give legal advice. Rewrite only the parts that need to be clearer, more factual, or less risky.</pre></div>
+          <div class="prompt-card span-6"><button class="copy" data-copy-target="p12">Copy</button><h3>Teach me the pattern</h3><pre id="p12">Do not just rewrite this for me. Teach me the communication pattern. Explain what makes the stronger version work, then give me a reusable formula I can use next time.</pre></div>
+        </div>
+      </article>
+
+      <article id="team" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">For teams</span>
+            <h2>Turn one private workflow into a repeatable staff skill.</h2>
+          </div>
+          <p>The win is not that one person gets a clever answer. The win is a team that knows how to prepare, practice, document, and debrief without adding another meeting.</p>
+        </div>
+        <div class="grid">
+          <div class="card span-4"><h3>1. Build a practice library</h3><p>Create reusable scenarios: angry caller, disappointed partner, unclear referral, funder pushback, staff burnout, missed deadline, scope creep.</p></div>
+          <div class="card span-4"><h3>2. Standardize prompts</h3><p>Give staff approved prompts that avoid client-identifying details and ask for coaching, not decisions.</p></div>
+          <div class="card span-4"><h3>3. Pair with policy</h3><p>Use AI to practice language, not to override supervision, crisis protocols, privacy rules, or clinical judgment.</p></div>
+          <div class="card span-6"><h3>Good team exercise</h3><p>Give everyone the same fictional scenario. Have each person generate an opening line, role-play for five minutes, then ask ChatGPT for coaching. Compare what improved, not who was "best."</p></div>
+          <div class="card span-6"><h3>CitizenAI angle</h3><p>Teams in behavioral health and social services are often doing relational work with administrative tools. This page shows how a general AI tool can support staff capacity. CitizenAI focuses the same capacity problem on resource navigation for clients and community programs.</p></div>
+        </div>
+      </article>
+
+      <article id="safety" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">Safety and compliance</span>
+            <h2>Use AI like a rehearsal space, not a client record system.</h2>
+          </div>
+          <p>This section matters more than the prompts.</p>
+        </div>
+        <div class="grid">
+          <div class="card span-6 warning"><h3>Never paste</h3><ul><li>Client names, addresses, phone numbers, emails, dates of birth, record numbers, or exact incident details.</li><li>Clinical notes, diagnoses, treatment plans, crisis details, insurance data, or protected health information.</li><li>Personnel investigations, confidential HR records, or privileged legal material.</li></ul></div>
+          <div class="card span-6 callout"><h3>Use instead</h3><ul><li>Fictionalized summaries.</li><li>Role descriptions: supervisor, client, partner, funder, peer, colleague.</li><li>Generalized facts: "a housing referral fell through," not the full case narrative.</li><li>Approved public documents, policies, agendas, or de-identified training materials.</li></ul></div>
+          <div class="card span-4"><h3>Check data controls</h3><p>Review ChatGPT settings, workspace policy, and whether conversations may be used to improve models for your account type.</p></div>
+          <div class="card span-4"><h3>Get consent to record</h3><p>When using recording or transcription, follow local law and organizational policy. Ask before recording other people.</p></div>
+          <div class="card span-4"><h3>Verify before acting</h3><p>ChatGPT can make mistakes. Verify policies, names, dates, laws, clinical guidance, and commitments before you send or say anything.</p></div>
+        </div>
+      </article>
+
+      <article id="episode" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">From the episode</span>
+            <h2>The point is lower-stakes practice.</h2>
+          </div>
+          <p>People do not usually need a 40-page AI manual. They need one workflow that saves the conversation they are already dreading.</p>
+        </div>
+        <div class="grid">
+          <div class="card span-7">
+            <p class="quote">"A much safer space to do it."<cite>Jason Padgett, on practicing a hard conversation with a chatbot first</cite></p>
+          </div>
+          <div class="card span-5">
+            <h3>Want help putting this to work?</h3>
+            <p>Helping people use tools like this without the overwhelm is what CitizenAI does for nonprofits and the teams inside them.</p>
+            <p><a href="https://www.mycitizen.ai/">Visit mycitizen.ai</a> or reach Jason at <a href="mailto:jason@mycitizen.ai">jason@mycitizen.ai</a>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="sources" class="panel" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">Research notes</span>
+            <h2>Current feature notes used to build this guide.</h2>
+          </div>
+          <p>Because ChatGPT changes quickly, this page should be reviewed regularly against official OpenAI help pages.</p>
+        </div>
+        <div class="source-list">
+          <a class="source" href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt"><strong>Projects in ChatGPT</strong><span>Projects keep chats, files, and instructions together for ongoing work.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/8400625-voice-mode-faq"><strong>Voice Mode FAQ</strong><span>Voice conversations are available to logged-in users on mobile apps and desktop web.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/8555545-file-uploads-faq"><strong>File Uploads FAQ</strong><span>File uploads support synthesis, transformation, extraction, and review tasks.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"><strong>Data analysis with ChatGPT</strong><span>ChatGPT can analyze uploaded files and create tables or charts when helpful.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/9930697-what-is-the-canvas-feature-in-chatgpt-and-how-do-i-use-it"><strong>Canvas</strong><span>Canvas supports writing and coding projects that need editing and revision.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt"><strong>Deep research</strong><span>Deep research creates documented reports from selected sources with citations or source links.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/11487532-chatgpt-record"><strong>ChatGPT Record</strong><span>Record mode can transcribe and summarize meetings or voice notes on supported accounts.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/7730893-data-controls-faq"><strong>Data Controls FAQ</strong><span>Data controls let users choose whether conversations help improve OpenAI models.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt"><strong>Apps in ChatGPT</strong><span>Apps can connect external tools and information, with features varying by plan and workspace.</span></a>
+          <a class="source" href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"><strong>Prompt engineering best practices</strong><span>Official guidance for creating clearer prompts and better responses.</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div>
+      <img class="footer-logo" src="/citizenai-logo.png" alt="CitizenAI">
+      <p><strong>Capacity Overload</strong>, a CitizenAI podcast hosted by Jason Padgett and Oliver Belanger.</p>
+      <p><a href="https://www.mycitizen.ai/">mycitizen.ai</a> · <a href="mailto:jason@mycitizen.ai">jason@mycitizen.ai</a> · <a href="https://demo.citizen-solutions.ai/chat">CitizenAI demo</a></p>
+      <div class="stamp">Last updated 2026-06-08 · <a href="/llms.txt">llms.txt</a></div>
+    </div>
+    <div class="compliance">
+      These are consumer AI tools and not a place for client names or any protected health information. HIPAA coverage requires an enterprise or API plan with a signed Business Associate Agreement, so check your organization's policy before putting real client data into any of them, get everyone's consent before recording a conversation, and remember that none of these tools replace licensed clinical care.
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+<script>
+  const tabs = Array.from(document.querySelectorAll('.step-tab'));
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  function showPanel(id, updateHash = true) {
+    tabs.forEach(tab => {
+      const active = tab.dataset.panel === id;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach(panel => panel.classList.toggle('active', panel.id === id));
+    if (updateHash) history.replaceState(null, '', '#' + id);
+    const top = document.querySelector('.roadmap-wrap').offsetTop - 92;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => showPanel(tab.dataset.panel)));
+  document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => showPanel(btn.dataset.goto)));
+  const startHash = window.location.hash.replace('#','');
+  if (startHash && document.getElementById(startHash)) showPanel(startHash, false);
+
+  const scenarios = {
+    supervisor: 'I need to rehearse a conversation with my supervisor about my caseload. Play the supervisor. Be skeptical but fair, interrupt me occasionally, and push back on vague claims. My goal is to ask for a concrete adjustment without sounding defensive. Start by asking me for my opening sentence, then stay in character until I say "pause for coaching."',
+    client: 'I need to practice setting a respectful boundary with a client in a social services setting. Do not use or ask for identifying details. Play the client as frustrated and worried, not villainous. Help me stay warm, firm, and clear. Start by asking me what boundary I need to set.',
+    partner: 'I need to rehearse a conversation with a partner organization or funder where expectations are misaligned. Play the other party as polite but resistant. Push me to be specific about the concern, the impact, and the next step I am requesting. Pause after three exchanges and coach me.'
+  };
+  document.querySelectorAll('.scenario').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.scenario').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('scenarioPromptText').textContent = scenarios[button.dataset.scenario];
+    });
+  });
+
+  const toast = document.getElementById('toast');
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1450);
+  }
+  document.querySelectorAll('.copy').forEach(button => {
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copyTarget);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent.trim());
+        button.classList.add('copied');
+        button.textContent = 'Copied';
+        showToast('Prompt copied');
+        setTimeout(() => { button.classList.remove('copied'); button.textContent = 'Copy'; }, 1400);
+      } catch (err) {
+        showToast('Select and copy manually');
+      }
+    });
+  });
+</script>
+</body>
+</html>
