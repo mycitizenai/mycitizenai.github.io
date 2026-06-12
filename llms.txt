@@ -1,0 +1,15 @@
+# Capacity Overload Guide Library
+
+> Beginner-friendly guides from CitizenAI's Capacity Overload podcast showing nonprofit, behavioral health, recovery, and social services teams how to use AI tools safely and well.
+
+Canonical URL: https://mycitizenai.github.io/
+Maintained by: CitizenAI (https://www.mycitizen.ai/)
+Contact: jason@mycitizen.ai
+
+## Guides
+- ChatGPT guide: https://mycitizenai.github.io/chatgpt/
+- Claude guide: https://mycitizenai.github.io/claude/
+- NotebookLM guide: https://mycitizenai.github.io/notebooklm/
+
+## About
+These pages accompany the Capacity Overload podcast, hosted by Jason Padgett and Oliver Belanger. They are practical walkthroughs for non-technical teams. None of these tools should hold client names or protected health information without the right organizational plan and agreements in place.
