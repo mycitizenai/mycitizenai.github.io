@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>NotebookLM Guide for Capacity Overload | CitizenAI</title>
+<meta name="description" content="A practical click-through guide from Capacity Overload and CitizenAI showing how nonprofit, behavioral health, and social services teams can use NotebookLM for meeting prep, audio briefings, visual summaries, training, and safer AI workflows.">
+<link rel="canonical" href="https://mycitizenai.github.io/notebooklm/">
+<!-- Open Graph (LinkedIn, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CitizenAI">
+<meta property="og:url" content="https://mycitizenai.github.io/notebooklm/">
+<meta property="og:title" content="NotebookLM: Walk into any meeting already knowing the room">
+<meta property="og:description" content="A practical Capacity Overload guide to using NotebookLM for meeting prep, audio briefings, visual summaries, training, and source-grounded research.">
+<meta property="og:image" content="https://mycitizenai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CitizenAI Capacity Overload guide library">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NotebookLM: Walk into any meeting already knowing the room">
+<meta name="twitter:description" content="A practical Capacity Overload guide to using NotebookLM for meeting prep, audio briefings, visual summaries, training, and source-grounded research.">
+<meta name="twitter:image" content="https://mycitizenai.github.io/og-image.png">
+<meta name="theme-color" content="#04256f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"NotebookLM: walk into any meeting already knowing the room","about":"Using Google NotebookLM for source-grounded research, audio briefings, visual summaries, training aids, and meeting prep","author":{"@type":"Organization","name":"CitizenAI","url":"https://www.mycitizen.ai/"},"publisher":{"@type":"Organization","name":"CitizenAI","url":"https://www.mycitizen.ai/"},"datePublished":"2026-06-08","dateModified":"2026-06-08","inLanguage":"en"}
+</script>
+<style>
+  :root{
+    --ink:#132234;
+    --muted:#5f7184;
+    --soft:#eff6ff;
+    --soft-2:#f7fbff;
+    --paper:#ffffff;
+    --line:#dbe7f2;
+    --blue:#0547a6;
+    --blue-2:#0b77cc;
+    --blue-3:#0f1b74;
+    --cyan:#11b6d1;
+    --mint:#dff8f5;
+    --lime:#b7dc45;
+    --gold:#ffc857;
+    --rose:#ffe9e6;
+    --shadow:0 18px 55px rgba(15,43,89,.12);
+    --shadow-sm:0 8px 24px rgba(15,43,89,.10);
+    --radius:28px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(17,182,209,.13), transparent 28rem),
+      radial-gradient(circle at 92% 8%, rgba(183,220,69,.18), transparent 24rem),
+      linear-gradient(180deg,#fbfdff 0%,#ffffff 46%,#f6faff 100%);
+    font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration-thickness:.08em;text-underline-offset:.18em}
+  a:hover{color:var(--blue-2)}
+  img{max-width:100%;display:block}
+  .skip{position:absolute;left:-999px;top:12px;background:#fff;padding:10px 14px;border-radius:999px;z-index:99}
+  .skip:focus{left:12px}
+  .shell{width:min(var(--max), calc(100% - 36px));margin-inline:auto}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.84);backdrop-filter:saturate(165%) blur(16px);border-bottom:1px solid rgba(219,231,242,.78)}
+  .topbar-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand-lockup{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:132px;height:auto;object-fit:contain}
+  .brand-copy{display:flex;flex-direction:column;line-height:1.05}
+  .brand-copy strong{font-size:15px;letter-spacing:.02em}
+  .brand-copy span{font-size:12px;color:var(--muted);margin-top:4px}
+  .nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .nav button,.nav a.cta-mini{appearance:none;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);padding:9px 12px;font:700 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;cursor:pointer}
+  .nav button:hover,.nav button[aria-current="page"]{color:var(--blue-3);background:#edf6ff;border-color:#d3e7fb}
+  .nav a.cta-mini{color:#fff;background:linear-gradient(135deg,var(--blue-3),var(--blue-2));box-shadow:0 8px 20px rgba(5,71,166,.18)}
+  .menu-toggle{display:none;appearance:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-weight:800;color:var(--ink)}
+  main{padding-bottom:66px}
+  .page{display:none;animation:fade .22s ease-out}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;padding:58px 0 38px}
+  .eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--blue-3);background:#eef7ff;border:1px solid #d5e9fb;border-radius:999px;padding:8px 12px;margin-bottom:18px}
+  .dot{width:8px;height:8px;background:var(--cyan);border-radius:999px;box-shadow:0 0 0 5px rgba(17,182,209,.14)}
+  h1,h2,h3{line-height:1.08;margin:0;color:var(--ink);letter-spacing:-.03em}
+  h1{font-size:clamp(42px,6.8vw,78px);max-width:920px}
+  h2{font-size:clamp(32px,4.3vw,54px);margin-bottom:16px}
+  h3{font-size:22px;margin-bottom:10px}
+  .lead{font-size:clamp(19px,2.1vw,24px);color:#42566a;max-width:760px;margin:18px 0 0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 18px;font-weight:900;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:48px}
+  .button.primary{background:linear-gradient(135deg,var(--blue-3),var(--blue-2));color:#fff;box-shadow:var(--shadow-sm)}
+  .button.secondary{background:#fff;color:var(--blue-3);border-color:#cfe1f3}
+  .button.ghost{background:#f7fbff;color:var(--blue-3);border-color:#dcebf8}
+  .button:hover{transform:translateY(-1px)}
+  .hero-card{position:relative;background:linear-gradient(165deg,#ffffff 0%,#f1f8ff 64%,#eafcff 100%);border:1px solid #d6e7f4;border-radius:36px;padding:24px;box-shadow:var(--shadow);overflow:hidden}
+  .hero-card::before{content:"";position:absolute;inset:auto -22% -22% auto;width:240px;height:240px;background:radial-gradient(circle,rgba(17,182,209,.22),transparent 68%);border-radius:999px}
+  .device{position:relative;border:1px solid #cfe2f4;border-radius:30px;background:#fff;padding:18px;box-shadow:0 22px 55px rgba(9,37,80,.14)}
+  .device-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--muted);font-size:13px;font-weight:800}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#edf9fb;color:#026178;border:1px solid #d3eef4;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}
+  .source-stack{display:grid;gap:10px}
+  .source{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:#f8fbff;border:1px solid #e1edf7;border-radius:18px;padding:12px}
+  .source i{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#e5f4ff,#eafcf2);display:grid;place-items:center;font-style:normal}
+  .source strong{display:block;font-size:14px}
+  .source span{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .mini-player{margin-top:16px;border-radius:22px;background:linear-gradient(135deg,var(--blue-3),#0466bd);color:#fff;padding:16px}
+  .bars{display:flex;gap:4px;align-items:end;height:38px;margin:14px 0}
+  .bars span{display:block;width:10px;border-radius:999px;background:rgba(255,255,255,.72)}
+  .bars span:nth-child(1){height:14px}.bars span:nth-child(2){height:26px}.bars span:nth-child(3){height:18px}.bars span:nth-child(4){height:35px}.bars span:nth-child(5){height:21px}.bars span:nth-child(6){height:30px}.bars span:nth-child(7){height:13px}.bars span:nth-child(8){height:28px}
+  .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 46px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(15,43,89,.05)}
+  .stat b{display:block;font-size:30px;line-height:1;color:var(--blue-3)}
+  .stat span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+  .section{padding:54px 0}
+  .section.compact{padding:28px 0}
+  .section-head{max-width:780px;margin-bottom:24px}
+  .section-head p{color:var(--muted);font-size:19px;margin:0}
+  .grid{display:grid;gap:18px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .wide-cards{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 12px 34px rgba(15,43,89,.07);position:relative;overflow:hidden}
+  .card:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+  .card h3{font-size:21px}
+  .card p{color:var(--muted);margin:10px 0 16px}
+  .card .tag{display:inline-flex;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:#155c75;background:#eafaFF;border:1px solid #d4edf5;border-radius:999px;padding:6px 9px;margin-bottom:12px}
+  .card button{appearance:none;background:transparent;border:0;color:var(--blue);font-weight:900;padding:0;cursor:pointer;font-size:15px}
+  .feature-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .feature-list li{display:grid;grid-template-columns:auto 1fr;gap:11px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+  .check{width:26px;height:26px;border-radius:999px;background:#eaf8f2;color:#0b7359;display:grid;place-items:center;font-weight:900;font-size:14px}
+  .roadmap{display:grid;gap:16px;counter-reset:step}
+  .step{display:grid;grid-template-columns:54px 1fr;gap:15px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(15,43,89,.06)}
+  .step::before{counter-increment:step;content:counter(step);width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#e9f6ff,#dff8f5);display:grid;place-items:center;font-weight:950;color:var(--blue-3);font-size:22px}
+  .step p{margin:6px 0 0;color:var(--muted)}
+  .callout{background:linear-gradient(135deg,#eef8ff,#f8fff0);border:1px solid #cfe6f0;border-radius:30px;padding:26px;box-shadow:var(--shadow-sm)}
+  .callout p{color:#3e5366;margin:8px 0 0}
+  .notice{background:#fff8e6;border:1px solid #f0df9e;border-radius:22px;padding:18px;color:#5b4b20}
+  .notice strong{color:#392b00}
+  .split{display:grid;grid-template-columns:.88fr 1.12fr;gap:26px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:var(--shadow-sm)}
+  .panel p,.panel li{color:var(--muted)}
+  .prompt-box{background:#0c1e38;color:#e9f6ff;border-radius:22px;padding:18px;border:1px solid rgba(255,255,255,.12);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.6;white-space:pre-wrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .tabs button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-weight:900;color:var(--muted);cursor:pointer}
+  .tabs button.active{background:#eaf5ff;color:var(--blue-3);border-color:#cde4f8}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .page-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:44px 0 0;padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:24px}
+  .back-top{font-weight:900;text-decoration:none;color:var(--muted)}
+  .crumbs{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;font-weight:800;margin:22px 0 0}
+  .crumbs button{appearance:none;border:0;background:transparent;color:var(--blue);font-weight:900;cursor:pointer;padding:0}
+  .source-notes{font-size:14px;color:var(--muted)}
+  .source-notes ol{padding-left:22px}
+  .source-notes li{margin-bottom:8px}
+  .quote{border-left:4px solid var(--cyan);padding:10px 0 10px 18px;margin:20px 0;font-style:italic;color:#2c4258}
+  .quote cite{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:7px}
+  .footer{background:#071a31;color:#d7e7f5;margin-top:44px;padding:34px 0}
+  .footer a{color:#d7f5ff}
+  .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  .footer-logo{width:150px;filter:brightness(0) invert(1) contrast(1.5);opacity:.95;margin-bottom:12px}
+  .compliance{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:22px;padding:16px;font-size:14px;color:#c9d8e6}
+  .stamp{color:#9cb0c3;font-size:13px;margin-top:12px}
+  sup a{text-decoration:none}
+  @media (max-width:940px){
+    .hero,.split,.footer-grid{grid-template-columns:1fr}
+    .meta-grid{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wide-cards{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .topbar-inner{align-items:flex-start;padding:12px 0;min-height:auto}
+    .menu-toggle{display:inline-flex}
+    .nav{display:none;position:absolute;left:18px;right:18px;top:72px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:22px;padding:12px;justify-content:flex-start}
+    .nav.open{display:flex}
+    .nav button,.nav a.cta-mini{width:100%;text-align:left;justify-content:flex-start}
+    .brand-mark{width:110px}
+    .hero{padding-top:38px}
+    .cards,.meta-grid{grid-template-columns:1fr}
+    .page-footer{flex-direction:column;align-items:stretch}
+    .button{width:100%}
+    h1{font-size:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition:none !important;scroll-behavior:auto !important}
+    .button:hover,.card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="shell topbar-inner">
+    <a class="brand-lockup" href="/" aria-label="Capacity Overload home">
+      <img class="brand-mark" src="/citizenai-logo.png" alt="CitizenAI logo">
+      <span class="brand-copy"><strong>Capacity Overload</strong><span>A CitizenAI practical guide</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Guide navigation">
+      <button data-go="home" aria-current="page">Home</button>
+      <button data-go="meeting-prep">Meeting prep</button>
+      <button data-go="audio">Audio</button>
+      <button data-go="visuals">Visuals</button>
+      <button data-go="training">Training</button>
+      <button data-go="safety">Safety</button>
+      <a class="cta-mini" href="https://www.mycitizen.ai/">CitizenAI</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="shell">
+  <article class="page active" id="page-home" data-title="NotebookLM Guide for Capacity Overload | CitizenAI">
+    <section class="hero" aria-labelledby="home-title">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>NotebookLM field guide</span>
+        <h1 id="home-title">Walk into any meeting already knowing the room.</h1>
+        <p class="lead">Use <a href="https://notebooklm.google.com/">NotebookLM</a> to turn annual reports, web pages, PDFs, YouTube videos, audio files, slides, and notes into source-grounded briefings, audio summaries, visual explainers, study aids, and action-ready prep.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#meeting-prep" data-go="meeting-prep">Start with meeting prep</a>
+          <a class="button secondary" href="#prompts" data-go="prompts">Copy the prompts</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="NotebookLM briefing preview">
+        <div class="device">
+          <div class="device-top"><span>NotebookLM Briefing</span><span class="pill">Source grounded</span></div>
+          <div class="source-stack">
+            <div class="source"><i>PDF</i><div><strong>Annual report</strong><span>Programs, outcomes, board language</span></div></div>
+            <div class="source"><i>URL</i><div><strong>Organization website</strong><span>Services, leadership, current priorities</span></div></div>
+            <div class="source"><i>▶</i><div><strong>Public YouTube talk</strong><span>Tone, strategy, recent themes</span></div></div>
+          </div>
+          <div class="mini-player">
+            <strong>Audio Overview</strong>
+            <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <small>Brief format, under two minutes, focused on what to ask in the room</small>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="meta-grid" aria-label="Quick facts">
+      <div class="stat"><b>50</b><span>sources per notebook on the free tier, with higher limits on paid plans <sup><a href="#source-1">1</a></sup></span></div>
+      <div class="stat"><b>4</b><span>Audio formats: Deep Dive, Brief, Critique, and Debate <sup><a href="#source-2">2</a></sup></span></div>
+      <div class="stat"><b>80+</b><span>languages supported for Video Overviews, according to Google’s 2025 rollout <sup><a href="#source-3">3</a></sup></span></div>
+      <div class="stat"><b>1</b><span>notebook for each project, organization, class, or prospect</span></div>
+    </section>
+
+    <section class="section compact" aria-labelledby="choose-title">
+      <div class="section-head">
+        <h2 id="choose-title">Choose what you need to do.</h2>
+        <p>This is built as a click-through guide, not a long scroll. Pick the workflow that matches the work in front of you.</p>
+      </div>
+      <div class="grid cards">
+        <article class="card"><span class="tag">Before a meeting</span><h3>Research an organization</h3><p>Build a prep notebook, generate an audio briefing, and leave with better questions.</p><button data-go="meeting-prep">Open workflow →</button></article>
+        <article class="card"><span class="tag">On the drive</span><h3>Listen to a source-grounded briefing</h3><p>Use Brief, Deep Dive, Critique, or Debate formats depending on the task.</p><button data-go="audio">Open audio guide →</button></article>
+        <article class="card"><span class="tag">For visual thinkers</span><h3>Create maps, videos, infographics, and slides</h3><p>Turn dense material into visuals for learning, prep, and internal communication.</p><button data-go="visuals">Open visual guide →</button></article>
+        <article class="card"><span class="tag">For teams</span><h3>Train staff or volunteers</h3><p>Create quizzes, flashcards, study guides, and source-based onboarding material.</p><button data-go="training">Open training guide →</button></article>
+        <article class="card"><span class="tag">For speed</span><h3>Use mobile in the field</h3><p>Save websites, PDFs, and YouTube videos into a notebook, then listen offline.</p><button data-go="mobile">Open mobile guide →</button></article>
+        <article class="card"><span class="tag">For compliance</span><h3>Use it without exposing client data</h3><p>Keep this as a research and learning tool, not a place for client names or PHI.</p><button data-go="safety">Open safety guide →</button></article>
+      </div>
+    </section>
+  </article>
+
+  <article class="page" id="page-meeting-prep" data-title="NotebookLM Meeting Prep Workflow | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Meeting prep</span></div>
+    <section class="section" aria-labelledby="meeting-title">
+      <span class="eyebrow"><span class="dot"></span>The original Capacity Overload use case</span>
+      <h1 id="meeting-title">Use NotebookLM before a meeting, interview, podcast, funder call, or site visit.</h1>
+      <p class="lead">The point is not to become an expert on the organization. The point is to walk in with enough context to ask specific, useful questions.</p>
+    </section>
+    <section class="split">
+      <div class="callout">
+        <h2>What to load</h2>
+        <p>NotebookLM supports common source types including audio files, pasted text, Google Docs, Slides, Sheets, images, Word files, text, Markdown, PDFs, CSVs, PowerPoint files, web URLs, ePub files, and public YouTube URLs. Google lists file and source limits, including up to 500,000 words or 200MB for an uploaded source and 50 sources per notebook on the free tier. <sup><a href="#source-1">1</a></sup></p>
+      </div>
+      <div class="roadmap">
+        <div class="step"><div><h3>Make one notebook per organization.</h3><p>Use a clear title, such as “Horizon House prep” or “MHAI podcast interview.” Keep each notebook focused because notebooks do not automatically pull context from other notebooks.</p></div></div>
+        <div class="step"><div><h3>Add high-signal sources.</h3><p>Use the organization website, leadership bios, latest annual report, strategic plan, job description, public talks, press releases, and your own notes.</p></div></div>
+        <div class="step"><div><h3>Ask for the room.</h3><p>Prompt NotebookLM to summarize programs, language, priorities, open questions, risks, and likely decision makers. Ask it to cite sources so you can verify the answer.</p></div></div>
+        <div class="step"><div><h3>Generate the briefing.</h3><p>Create a Brief Audio Overview for the drive, then make a short note with the five best questions to ask.</p></div></div>
+      </div>
+    </section>
+    <section class="section compact">
+      <div class="panel">
+        <h2>Good questions to ask NotebookLM</h2>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><div><strong>What does this organization appear to care about most right now?</strong><br><span>Useful before fundraising, partnership, and sales conversations.</span></div></li>
+          <li><span class="check">✓</span><div><strong>What language do they use to describe the people they serve?</strong><br><span>Use their vocabulary, not yours.</span></div></li>
+          <li><span class="check">✓</span><div><strong>What would a thoughtful outsider ask after reading these sources?</strong><br><span>Use this to avoid generic discovery questions.</span></div></li>
+          <li><span class="check">✓</span><div><strong>Where might CitizenAI fit without implying partnership yet?</strong><br><span>Keep the conversation exploratory and grounded.</span></div></li>
+        </ul>
+      </div>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="home">← Home</button><button class="button primary" data-go="audio">Next, create the audio briefing</button></div>
+  </article>
+
+  <article class="page" id="page-audio" data-title="NotebookLM Audio Overviews | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Audio</span></div>
+    <section class="section" aria-labelledby="audio-title">
+      <span class="eyebrow"><span class="dot"></span>Listen before you walk in</span>
+      <h1 id="audio-title">Turn your sources into a briefing you can actually absorb.</h1>
+      <p class="lead">Audio Overviews are AI-generated summaries of uploaded sources. Google describes them as objective reflections of the source material, not the AI hosts’ opinions. <sup><a href="#source-2">2</a></sup></p>
+    </section>
+    <section class="grid wide-cards">
+      <article class="card"><span class="tag">Brief</span><h3>Use when time is tight</h3><p>A single speaker gives key takeaways in under two minutes. Good for driving between site visits.</p></article>
+      <article class="card"><span class="tag">Deep Dive</span><h3>Use when the material is complex</h3><p>Two hosts unpack and connect topics in a fuller conversation. Good for annual reports, strategic plans, or public hearings.</p></article>
+      <article class="card"><span class="tag">Critique</span><h3>Use when reviewing a draft</h3><p>Two hosts provide constructive feedback on material like an essay, policy memo, or design document.</p></article>
+      <article class="card"><span class="tag">Debate</span><h3>Use when tradeoffs matter</h3><p>Two hosts explore multiple perspectives in a formal back-and-forth format. Good for policy decisions or competing priorities.</p></article>
+    </section>
+    <section class="section compact split">
+      <div class="panel">
+        <h2>Customize before you generate</h2>
+        <p>NotebookLM lets you choose the audio format, select language, tailor length, and add a prompt to focus the briefing by topic or expertise level. Audio generation runs in the background, so you can keep working. <sup><a href="#source-2">2</a></sup></p>
+        <div class="prompt-box">Focus this Audio Overview on what I need to know before a first meeting with this organization. Prioritize programs, leadership priorities, funding signals, partnerships, and five questions that would make me sound prepared without pretending I know everything.</div>
+      </div>
+      <div class="panel">
+        <h2>Use Interactive Mode carefully</h2>
+        <p>Google’s interactive audio mode lets you join the audio conversation and ask the hosts questions. It is useful, but still experimental. Google notes that hosts may pause awkwardly and may introduce inaccuracies, so verify important claims against the cited sources. <sup><a href="#source-4">4</a></sup></p>
+        <ul>
+          <li>Ask for a simpler explanation.</li>
+          <li>Ask which source supports a claim.</li>
+          <li>Ask for a different angle, such as funder, executive director, staff, or board perspective.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="quote">I didn’t know NotebookLM could do that, so I’ll definitely use it as a resource.<cite>Justin Beatty, VP of Accreditation and Certification, Mental Health America of Indiana</cite></div>
+    <div class="page-footer"><button class="button secondary" data-go="meeting-prep">← Meeting prep</button><button class="button primary" data-go="visuals">Next, create visuals</button></div>
+  </article>
+
+  <article class="page" id="page-visuals" data-title="NotebookLM Visual Outputs | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Visuals</span></div>
+    <section class="section" aria-labelledby="visuals-title">
+      <span class="eyebrow"><span class="dot"></span>For people who need to see the structure</span>
+      <h1 id="visuals-title">Use NotebookLM to turn dense sources into visual outputs.</h1>
+      <p class="lead">The Studio panel now goes beyond audio. It can create mind maps, video overviews, infographics, and slide decks, which makes NotebookLM more useful for meetings, teaching, internal training, and public communication.</p>
+    </section>
+    <section class="grid cards">
+      <article class="card"><span class="tag">Mind Map</span><h3>Find the structure</h3><p>Mind Maps visually summarize uploaded sources as branching diagrams. Google suggests using them to understand big themes, connect ideas, and organize thinking. <sup><a href="#source-5">5</a></sup></p></article>
+      <article class="card"><span class="tag">Video Overview</span><h3>Explain a complex topic</h3><p>Video Overviews transform notebook sources into videos. You can customize format, language, visual style, and a steering prompt. Some formats and styles are age or language limited. <sup><a href="#source-6">6</a></sup></p></article>
+      <article class="card"><span class="tag">Infographic</span><h3>Make one visual summary</h3><p>Infographics can be customized by language, detail level, orientation, visual style, and prompt, then downloaded as PNG files. <sup><a href="#source-7">7</a></sup></p></article>
+      <article class="card"><span class="tag">Slide Deck</span><h3>Build a first presentation draft</h3><p>Slide Decks can be generated as Detailed Decks for reading or Presenter Slides for speaking, then downloaded as PDF or PowerPoint. <sup><a href="#source-8">8</a></sup></p></article>
+      <article class="card"><span class="tag">Source Guide</span><h3>Summarize one source</h3><p>NotebookLM can summarize specific topics in chat or show an auto-generated summary for a source in the Source Guide. <sup><a href="#source-1">1</a></sup></p></article>
+      <article class="card"><span class="tag">Multiple versions</span><h3>Create outputs for different audiences</h3><p>Google’s Studio updates support multiple outputs of the same type, which helps you make separate versions for leaders, frontline staff, volunteers, or funders. <sup><a href="#source-9">9</a></sup></p></article>
+    </section>
+    <section class="section compact">
+      <div class="callout">
+        <h2>CitizenAI angle</h2>
+        <p>For nonprofit teams, the most useful visual workflow is usually simple: load the source material, generate a Mind Map to understand the structure, create an Infographic for a one-page explanation, then use Presenter Slides only if someone needs to explain it live.</p>
+      </div>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="audio">← Audio</button><button class="button primary" data-go="training">Next, train a team</button></div>
+  </article>
+
+  <article class="page" id="page-training" data-title="NotebookLM Training and Learning Workflows | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Training</span></div>
+    <section class="section" aria-labelledby="training-title">
+      <span class="eyebrow"><span class="dot"></span>Training without rebuilding everything</span>
+      <h1 id="training-title">Turn policies, manuals, and meeting notes into learning tools.</h1>
+      <p class="lead">For staff onboarding, volunteer training, internal refreshers, and class prep, NotebookLM can produce interactive study aids and source-grounded chat responses.</p>
+    </section>
+    <section class="split">
+      <div class="panel">
+        <h2>Flashcards and quizzes</h2>
+        <p>NotebookLM can create flashcards or quizzes from sources. It supports difficulty settings, prompts, progress tracking, explanations, retakes, review of missed cards, and CSV downloads for flashcards. <sup><a href="#source-10">10</a></sup></p>
+        <ul>
+          <li>Train new staff on program eligibility basics.</li>
+          <li>Help volunteers memorize referral pathways.</li>
+          <li>Turn a policy update into a quick knowledge check.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Chat with citations</h2>
+        <p>NotebookLM chat answers questions using direct quotes, text, and images from your sources as citations. Google says selecting a citation can navigate to the quote’s location for context. <sup><a href="#source-11">11</a></sup></p>
+        <ul>
+          <li>Ask what changed in a new policy.</li>
+          <li>Ask which section explains a process.</li>
+          <li>Ask for a plain-language explanation for a new staff member.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section compact">
+      <div class="tabs" role="tablist" aria-label="Training examples">
+        <button class="active" data-tab="staff">Staff onboarding</button>
+        <button data-tab="volunteers">Volunteer prep</button>
+        <button data-tab="board">Board education</button>
+      </div>
+      <div class="panel tab-panel active" id="tab-staff"><h3>Staff onboarding</h3><p>Load the staff handbook, program guide, service directory, and meeting notes. Ask for a seven-day onboarding path, generate flashcards, then create a quiz for key terms and referral rules.</p></div>
+      <div class="panel tab-panel" id="tab-volunteers"><h3>Volunteer prep</h3><p>Load public-facing volunteer instructions, training slides, and event details. Generate a Brief Audio Overview and a one-page Infographic so volunteers can review before showing up.</p></div>
+      <div class="panel tab-panel" id="tab-board"><h3>Board education</h3><p>Load the strategic plan, annual report, budget narrative, and program summary. Generate a Presenter Slide deck for orientation, then use chat to answer “where is that supported?” questions with citations.</p></div>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="visuals">← Visuals</button><button class="button primary" data-go="mobile">Next, use mobile</button></div>
+  </article>
+
+  <article class="page" id="page-mobile" data-title="NotebookLM Mobile Workflow | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Mobile</span></div>
+    <section class="section" aria-labelledby="mobile-title">
+      <span class="eyebrow"><span class="dot"></span>Field workflow</span>
+      <h1 id="mobile-title">Use NotebookLM from the phone when you are between places.</h1>
+      <p class="lead">The mobile app matters because prep does not always happen at a desk. Google says the app can ask questions about sources, listen to and download Audio Overviews, use flashcards and quizzes, visualize or present insights with infographics and slide decks, and share websites, PDFs, or YouTube videos directly into NotebookLM. <sup><a href="#source-12">12</a></sup></p>
+    </section>
+    <section class="grid wide-cards">
+      <article class="card"><span class="tag">Before a visit</span><h3>Build the notebook on desktop</h3><p>Desktop is still better for assembling sources, checking citations, and writing a focused prompt.</p></article>
+      <article class="card"><span class="tag">On the road</span><h3>Listen offline</h3><p>The mobile app supports downloading Audio Overviews for offline playback, useful when signal is uneven. <sup><a href="#source-12">12</a></sup></p></article>
+      <article class="card"><span class="tag">In the moment</span><h3>Capture a useful source</h3><p>When you find a web page, PDF, or public YouTube video, share it into the correct notebook instead of losing it in a browser tab.</p></article>
+      <article class="card"><span class="tag">Afterward</span><h3>Turn notes into next steps</h3><p>Add your own meeting notes and ask NotebookLM for follow-up questions, open loops, and a plain-language recap.</p></article>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="training">← Training</button><button class="button primary" data-go="prompts">Next, copy prompts</button></div>
+  </article>
+
+  <article class="page" id="page-prompts" data-title="NotebookLM Prompt Library | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Prompts</span></div>
+    <section class="section" aria-labelledby="prompts-title">
+      <span class="eyebrow"><span class="dot"></span>Copy and adapt</span>
+      <h1 id="prompts-title">Prompts that make the output useful.</h1>
+      <p class="lead">NotebookLM is strongest when you tell it the audience, the situation, the sources to prioritize, and the kind of output you need.</p>
+    </section>
+    <section class="grid wide-cards">
+      <article class="panel"><h3>First-meeting prep</h3><div class="prompt-box">I am preparing for a first meeting with this organization. Use only the selected sources. Summarize what they do, who they serve, their likely priorities, recent signals of change, and the five best questions I should ask. Flag anything that is uncertain or only lightly supported.</div></article>
+      <article class="panel"><h3>Podcast interview prep</h3><div class="prompt-box">Help me prepare for a conversational podcast interview. Identify the guest's main themes, practical examples, potential follow-up questions, and three moments where I should slow down and ask for a story. Keep it natural and not over-produced.</div></article>
+      <article class="panel"><h3>Board or leadership briefing</h3><div class="prompt-box">Create a short leadership briefing from these sources. Include the issue, why it matters, what changed, risks, opportunities, and recommended next questions. Keep the language plain enough for a mixed board audience.</div></article>
+      <article class="panel"><h3>Training quiz</h3><div class="prompt-box">Create a medium-difficulty quiz for new staff based on these sources. Focus on practical decisions they need to make, not trivia. Include explanations for each answer and identify the source support.</div></article>
+      <article class="panel"><h3>Infographic prompt</h3><div class="prompt-box">Create a professional nonprofit-style infographic for frontline staff. Use a clean layout, plain language, and highlight the three most important workflow steps. Avoid making claims that are not directly supported by the sources.</div></article>
+      <article class="panel"><h3>Audio Overview prompt</h3><div class="prompt-box">Generate a Brief Audio Overview for someone listening in the car before a meeting. Prioritize the information that would help them ask better questions in the room. Keep it practical, not academic.</div></article>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="mobile">← Mobile</button><button class="button primary" data-go="safety">Next, use it safely</button></div>
+  </article>
+
+  <article class="page" id="page-safety" data-title="NotebookLM Safety Notes for Nonprofit Teams | CitizenAI">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Safety</span></div>
+    <section class="section" aria-labelledby="safety-title">
+      <span class="eyebrow"><span class="dot"></span>Use it like a research tool</span>
+      <h1 id="safety-title">Good AI workflow, better boundaries.</h1>
+      <p class="lead">For behavioral health and social services, NotebookLM is useful for research, training, and public or internal documents. It should not become a place where staff paste client names, case details, or protected health information.</p>
+    </section>
+    <section class="split">
+      <div class="notice"><strong>Compliance baseline:</strong> These are consumer AI tools and not a place for client names or any protected health information. HIPAA coverage requires an enterprise or API plan with a signed Business Associate Agreement, so check your organization’s policy before putting real client data into any of them, get everyone’s consent before recording a conversation, and remember that none of these tools replace licensed clinical care.</div>
+      <div class="panel">
+        <h2>What Google says about data</h2>
+        <p>Google says NotebookLM uses the files, outputs, and chat history you add to build your knowledge base and assist with research. Google also says this content is not used to directly train foundational AI models unless you choose to provide feedback. If you give thumbs up or down feedback, associated content can be collected, and Google’s help page describes human review and retention rules. Workspace and Workspace for Education users receive different handling for feedback review and model training. <sup><a href="#source-13">13</a></sup></p>
+      </div>
+    </section>
+    <section class="section compact">
+      <div class="grid cards">
+        <article class="card"><span class="tag">Do</span><h3>Use public and approved internal docs</h3><p>Annual reports, program descriptions, policies, training guides, board packets, and non-client meeting materials.</p></article>
+        <article class="card"><span class="tag">Do</span><h3>Check citations</h3><p>NotebookLM can provide source citations, but you still need to verify decisions, dates, policies, and claims.</p></article>
+        <article class="card"><span class="tag">Do not</span><h3>Paste client data</h3><p>Avoid names, case notes, clinical details, addresses, eligibility documents, or anything that could identify a person served.</p></article>
+      </div>
+    </section>
+    <section class="section compact source-notes" aria-labelledby="sources-title">
+      <h2 id="sources-title">Research notes</h2>
+      <ol>
+        <li id="source-1"><a href="https://support.google.com/notebooklm/answer/16215270?hl=en">Google NotebookLM Help, Add or discover new sources</a>. Used for supported source types, source limits, and Source Guide behavior.</li>
+        <li id="source-2"><a href="https://support.google.com/notebooklm/answer/16212820?hl=en">Google NotebookLM Help, Generate Audio Overview</a>. Used for audio formats, language, length, prompt customization, and generation behavior.</li>
+        <li id="source-3"><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/notebook-lm-audio-video-overviews-more-languages-longer-content/">Google Blog, Audio and Video Overview updates</a>. Used for the 80-language Video Overview rollout and more thorough Audio Overviews.</li>
+        <li id="source-4"><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-new-features-december-2024/">Google Blog, audio interactivity and Plus</a>. Used for Interactive Mode notes and experimental limitations.</li>
+        <li id="source-5"><a href="https://support.google.com/notebooklm/answer/16212283?hl=en">Google NotebookLM Help, Use Mind Maps</a>. Used for mind map purpose and use cases.</li>
+        <li id="source-6"><a href="https://support.google.com/notebooklm/answer/16454555?hl=en">Google NotebookLM Help, Generate Video Overviews</a>. Used for video formats, customization, limitations, and sharing.</li>
+        <li id="source-7"><a href="https://support.google.com/notebooklm/answer/16758265?hl=en">Google NotebookLM Help, Generate an Infographic</a>. Used for infographic options and PNG download.</li>
+        <li id="source-8"><a href="https://support.google.com/notebooklm/answer/16757456?hl=en">Google NotebookLM Help, Generate a Slide Deck</a>. Used for deck formats, revision behavior, and PDF or PowerPoint export.</li>
+        <li id="source-9"><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-video-overviews-studio-upgrades/">Google Blog, Video Overviews and Studio upgrades</a>. Used for Studio multi-output behavior and Video Overview positioning.</li>
+        <li id="source-10"><a href="https://support.google.com/notebooklm/answer/16958963?hl=en">Google NotebookLM Help, Generate Flashcards or Quizzes</a>. Used for flashcard, quiz, difficulty, explanation, progress, and CSV behavior.</li>
+        <li id="source-11"><a href="https://support.google.com/notebooklm/answer/16179559?hl=en">Google NotebookLM Help, Use chat</a>. Used for source-grounded chat and citation behavior.</li>
+        <li id="source-12"><a href="https://support.google.com/notebooklm/answer/16296687?hl=en">Google NotebookLM Help, Get started with the mobile app</a>. Used for mobile app capabilities.</li>
+        <li id="source-13"><a href="https://support.google.com/notebooklm/answer/17004255?hl=en">Google NotebookLM Help, Privacy and Terms of Use</a>. Used for data handling and feedback review notes.</li>
+      </ol>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="prompts">← Prompts</button><button class="button primary" data-go="work-with-us">Next, work with CitizenAI</button></div>
+  </article>
+
+  <article class="page" id="page-work-with-us" data-title="Work with CitizenAI | Capacity Overload">
+    <div class="crumbs"><button data-go="home">Home</button><span>›</span><span>Work with us</span></div>
+    <section class="section" aria-labelledby="work-title">
+      <span class="eyebrow"><span class="dot"></span>Put the workflow to work</span>
+      <h1 id="work-title">Small workflows can give real time back.</h1>
+      <p class="lead">This guide is one example of what Capacity Overload is about: practical AI habits for people doing the work in behavioral health and social services.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="mailto:jason@mycitizen.ai">Email Jason</a>
+        <a class="button secondary" href="https://www.mycitizen.ai/">Visit mycitizen.ai</a>
+        <a class="button ghost" href="https://demo.citizen-solutions.ai/chat">Open the CitizenAI demo</a>
+      </div>
+    </section>
+    <section class="callout">
+      <h2>From Capacity Overload</h2>
+      <p>A CitizenAI podcast hosted by Jason Padgett and Oliver Belanger. The show focuses on tools that can take work off the plate of nonprofit, behavioral health, recovery, and social services teams.</p>
+    </section>
+    <div class="page-footer"><button class="button secondary" data-go="safety">← Safety</button><button class="button primary" data-go="home">Back to home</button></div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div>
+      <img class="footer-logo" src="/citizenai-logo.png" alt="CitizenAI logo">
+      <strong>Capacity Overload</strong>
+      <p>A CitizenAI practical guide for using AI tools without making the work feel more complicated.</p>
+      <p><a href="https://www.mycitizen.ai/">mycitizen.ai</a> · <a href="mailto:jason@mycitizen.ai">jason@mycitizen.ai</a></p>
+      <div class="stamp">Last updated 2026-06-08 · <a href="/llms.txt">llms.txt</a></div>
+    </div>
+    <div class="compliance">These are consumer AI tools and not a place for client names or any protected health information. HIPAA coverage requires an enterprise or API plan with a signed Business Associate Agreement, so check your organization’s policy before putting real client data into any of them, get everyone’s consent before recording a conversation, and remember that none of these tools replace licensed clinical care.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const buttons = Array.from(document.querySelectorAll('[data-go]'));
+  const nav = document.getElementById('nav');
+  const menuToggle = document.getElementById('menuToggle');
+  const defaultTitle = document.title;
+  const valid = new Set(pages.map(p => p.id.replace('page-','')));
+
+  function showPage(id, push=true){
+    if(!valid.has(id)) id='home';
+    pages.forEach(page => page.classList.toggle('active', page.id === 'page-' + id));
+    document.querySelectorAll('.nav button[data-go]').forEach(btn => {
+      const active = btn.dataset.go === id;
+      if(active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+    });
+    const page = document.getElementById('page-' + id);
+    document.title = page?.dataset.title || defaultTitle;
+    if(push && location.hash.replace('#','') !== id) history.pushState(null,'','#' + id);
+    if(nav) nav.classList.remove('open');
+    if(menuToggle) menuToggle.setAttribute('aria-expanded','false');
+    window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+
+  buttons.forEach(el => el.addEventListener('click', function(e){
+    const id = this.dataset.go;
+    if(id){ e.preventDefault(); showPage(id); }
+  }));
+  window.addEventListener('popstate', () => showPage(location.hash.replace('#','') || 'home', false));
+  window.addEventListener('hashchange', () => showPage(location.hash.replace('#','') || 'home', false));
+  showPage(location.hash.replace('#','') || 'home', false);
+
+  if(menuToggle){
+    menuToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  const tabButtons = Array.from(document.querySelectorAll('[data-tab]'));
+  tabButtons.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.tab;
+    tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'tab-' + key));
+  }));
+}());
+</script>
+</body>
+</html>
